@@ -42,7 +42,8 @@ async function main(): Promise<void> {
   const universityJson = JSON.stringify(universities);
   await writeFile("universities.json", universityJson, "utf-8");
 
-  const numberOfStudents = 500;
+  const numberOfCapacity = lodash.sum(universities.map((u) => u.capacity));
+  const numberOfStudents = Math.floor(numberOfCapacity * 1.2);
 
   const students: Student[] = Array.from(
     { length: numberOfStudents },
